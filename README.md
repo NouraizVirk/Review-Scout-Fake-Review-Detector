@@ -1,0 +1,90 @@
+<div align="center">
+  <img src="icons/icon128.png" alt="Review Scout Logo" width="128" height="128" />
+  
+  # 🕵️ Review Scout
+  
+  **Uncover the truth behind online reviews.**
+
+  [![Chrome Extension](https://img.shields.io/badge/Platform-Chrome_Extension-blue.svg?logo=googlechrome)](#)
+  [![Open Source](https://img.shields.io/badge/Open_Source-%E2%9D%A4-red.svg)](#)
+  [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
+  <p align="center">
+    Review Scout is a powerful, privacy-first Chrome Extension that analyzes e-commerce and local business reviews in real-time to detect fake reviews, click farm manipulation, and coordinated review bombing.
+  </p>
+</div>
+
+---
+
+## ✨ Features
+
+Review Scout uses an advanced 3-Module Trust Dashboard to evaluate reviews from multiple angles without relying on a single metric.
+
+### 🔍 Module A: Authenticity (Hardcoded Scam Detection)
+Detects if reviews are authentically sourced or just hardcoded HTML meant to trick buyers.
+* **Smart SSR Detection:** Understands modern Server-Side Rendering (Next.js, Nuxt, Shopify). It won't falsely flag a legitimate site just because it lacks a client-side API.
+* **Placeholder & Timestamp Checks:** Scans for lazy scam developer mistakes like "Lorem Ipsum" or relative timestamps ("2 days ago") embedded directly into static code.
+
+### 🤖 Module B: Manipulation Risk (Fake/Bought Reviews)
+Hunts down click farm activity designed to artificially inflate product ratings.
+* **Textual De-duplication:** Automatically finds and clusters exact word-for-word copy-pasted templates.
+* **Velocity Anomalies:** Flags unnatural posting spikes (e.g., 80% of 5-star reviews posted on the exact same day).
+* **Rating Skews:** Identifies unnaturally perfect rating distributions.
+
+### 🛡️ Module C: Bombing Risk (Negative Campaigns)
+Protects legitimate businesses by recognizing when a site is the *victim* of a malicious attack.
+* **Victim Recognition:** Differentiates between a deceptive site (scam) and a legitimate site under attack. If the site is being bombed, the dashboard shifts to a purple "Under Attack" verdict rather than red.
+* **Coordinated Attack Detection:** Flags sudden bursts of identical negative text.
+
+### 🌐 Domain Intelligence & Highlighting
+* **RDAP Domain Age:** Checks the registration age of the domain. "Fly-by-night" stores registered 3 days ago are flagged instantly.
+* **In-Page Highlighting:** Visually outlines flagged, suspicious reviews directly on the webpage with warning badges.
+
+---
+
+## 🚀 Installation (Developer Mode)
+
+Since this project is open-source, you can install it directly from the source code.
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/yourusername/review-scout.git
+   cd review-scout
+   ```
+2. Open Google Chrome and navigate to `chrome://extensions/`.
+3. Toggle on **Developer mode** in the top right corner.
+4. Click **Load unpacked** in the top left.
+5. Select the `Extension` folder where you cloned the repository.
+6. 🎉 The Review Scout icon will appear in your Chrome toolbar!
+
+---
+
+## 💻 How It Works Under the Hood
+
+Review Scout operates **100% locally** in your browser to respect your privacy. 
+
+1. **`content.js` (The Scraper):** Dynamically parses the DOM looking for review containers using both standard platform selectors (Google Maps, Amazon, etc.) and heuristic CSS class matching. It intelligently deduplicates DOM elements to prevent false positives on sites that render mobile/desktop views simultaneously.
+2. **`background.js` (The Brain):** Orchestrates the analysis. It caches data, performs the math for the 3-module trust dashboard, calculates velocity spikes, and pings the `RDAP.org` API for domain age.
+3. **`popup.js` (The UI):** Renders the beautiful, glassmorphic Trust Dashboard and communicates with the content script to trigger visual highlights.
+
+---
+
+## 🤝 Contributing
+
+We welcome contributions from the community! Whether it's adding new heuristic selectors, improving the text-matching algorithms, or fixing bugs, your help is appreciated.
+
+1. Fork the Project
+2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the Branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+---
+
+## 📝 License
+
+Distributed under the MIT License. See `LICENSE` for more information.
+
+<div align="center">
+  <p>Built with ❤️ for a more transparent web.</p>
+</div>

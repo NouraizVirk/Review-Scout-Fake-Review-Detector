@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Review Scout Testing Grounds</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; color: #333; line-height: 1.6; }
+    h1 { border-bottom: 2px solid #3b82f6; padding-bottom: 10px; margin-bottom: 30px; }
+    h2 { background: #f1f5f9; padding: 10px; border-radius: 4px; border-left: 4px solid #3b82f6; margin-top: 40px; }
+    .note { background: #fffbeb; border-left: 4px solid #f59e0b; padding: 15px; margin-bottom: 30px; font-size: 14px; }
+    .review-container { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+    .review-card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    .stars { color: #f59e0b; font-size: 18px; margin-bottom: 8px; }
+    .author { font-weight: 600; font-size: 14px; }
+    .date { color: #64748b; font-size: 12px; margin-bottom: 12px; }
+    .text { font-size: 14px; color: #475569; }
+  </style>
+  <!-- INTENTIONALLY NO JSON-LD FOR MODULE A -->
+</head>
+<body>
+
+  <h1>Review Scout — Module Testing Grounds</h1>
+  
+  <div class="note">
+    <strong>Module A Trigger (Authenticity):</strong><br>
+    This page lacks structured JSON-LD data, has no recognized third-party review widgets, lacks pagination, and the reviews below have no profile links or "Verified Buyer" badges. It should score high for Module A.
+  </div>
+
+  <h2>Test 1: Module B Trigger (Fake / Bought Reviews - Click Farm)</h2>
+  <p>These reviews are perfectly positive (100% 5-star), all posted on the exact same date (velocity spike), and many are exact duplicates. It should trigger Module B heavily.</p>
+
+  <div class="review-container">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <div class="author">John Doe</div>
+      <div class="date">Oct 15, 2023</div>
+      <div class="text">Amazing product! Highly recommend it to everyone. Best purchase ever.</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <div class="author">Alice Smith</div>
+      <div class="date">Oct 15, 2023</div>
+      <div class="text">Amazing product! Highly recommend it to everyone. Best purchase ever.</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <div class="author">Bob Jones</div>
+      <div class="date">Oct 15, 2023</div>
+      <div class="text">Amazing product! Highly recommend it to everyone. Best purchase ever.</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <div class="author">Charlie Brown</div>
+      <div class="date">Oct 15, 2023</div>
+      <div class="text">Incredible quality. Fast shipping. Will buy again!</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <div class="author">David White</div>
+      <div class="date">Oct 15, 2023</div>
+      <div class="text">Incredible quality. Fast shipping. Will buy again!</div>
+    </div>
+  </div>
+
+
+  <h2>Test 2: Module C Trigger (Review Bombing)</h2>
+  <p>These reviews represent a negative spike (lots of 1-star reviews) on the exact same date, with coordinated text. It should trigger Module C.</p>
+
+  <div class="review-container">
+    <div class="review-card">
+      <div class="stars">★☆☆☆☆</div>
+      <div class="author">Angry User 1</div>
+      <div class="date">Nov 10, 2023</div>
+      <div class="text">Boycott this brand! Terrible business practices and horrible customer service.</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★☆☆☆☆</div>
+      <div class="author">Angry User 2</div>
+      <div class="date">Nov 10, 2023</div>
+      <div class="text">Boycott this brand! Terrible business practices and horrible customer service.</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★☆☆☆☆</div>
+      <div class="author">Angry User 3</div>
+      <div class="date">Nov 10, 2023</div>
+      <div class="text">Boycott this brand! Terrible business practices and horrible customer service.</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★☆☆☆☆</div>
+      <div class="author">Angry User 4</div>
+      <div class="date">Nov 10, 2023</div>
+      <div class="text">Absolutely awful. Do not spend your money here.</div>
+    </div>
+  </div>
+
+</body>
+</html>

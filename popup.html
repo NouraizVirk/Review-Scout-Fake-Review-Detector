@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Review Scout Dashboard</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    
+    <!-- HEADER -->
+    <div class="header">
+      <div class="header-logo">
+        <img src="icon.png" alt="Review Scout Logo">
+        <h1>Review Scout</h1>
+      </div>
+      <div class="header-domain" id="domain-name">Checking site...</div>
+    </div>
+
+    <!-- MAIN STATE -->
+    <div id="loading-state" class="state-panel active">
+      <div class="spinner"></div>
+      <p>Analyzing reviews and metadata...</p>
+    </div>
+
+    <div id="error-state" class="state-panel hidden">
+      <div class="error-icon">❌</div>
+      <p id="error-message">Could not analyze this page.</p>
+      <button id="btn-retry" class="btn-secondary">Try Again</button>
+    </div>
+
+    <div id="no-reviews-state" class="state-panel hidden">
+      <div class="info-icon">ℹ️</div>
+      <p>No customer reviews detected on this page.</p>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="results-state" class="hidden">
+      
+      <div class="results-header">
+        <h2>Trust Dashboard</h2>
+        <span class="review-count" id="review-count-badge">0 reviews</span>
+      </div>
+
+      <!-- OVERALL VERDICT -->
+      <div id="overall-verdict" class="verdict-card bg-green">
+        <div class="verdict-icon" id="verdict-icon">✅</div>
+        <div class="verdict-info">
+          <h2 id="verdict-title">Safe to Trust</h2>
+          <p id="verdict-desc">Reviews appear authentic.</p>
+        </div>
+      </div>
+
+      <!-- MODULE A: AUTHENTICITY -->
+      <div class="module-card" id="card-moduleA">
+        <div class="module-header">
+          <div class="module-info">
+            <h3>Authenticity</h3>
+            <p>Verification of review origin</p>
+          </div>
+          <div class="module-score-wrap">
+            <svg class="circular-chart" viewBox="0 0 36 36">
+              <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+              <path class="circle" id="circle-moduleA" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+              <text x="18" y="20.35" class="percentage" id="score-moduleA">0</text>
+            </svg>
+            <div class="risk-badge" id="badge-moduleA">Low Risk</div>
+          </div>
+        </div>
+        <div class="module-details" id="details-moduleA">
+          <!-- Flags injected here -->
+        </div>
+      </div>
+
+      <!-- MODULE B: MANIPULATION RISK -->
+      <div class="module-card" id="card-moduleB">
+        <div class="module-header">
+          <div class="module-info">
+            <h3>Manipulation Risk</h3>
+            <p>Signs of fake/bought reviews</p>
+          </div>
+          <div class="module-score-wrap">
+            <svg class="circular-chart" viewBox="0 0 36 36">
+              <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+              <path class="circle" id="circle-moduleB" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+              <text x="18" y="20.35" class="percentage" id="score-moduleB">0</text>
+            </svg>
+            <div class="risk-badge" id="badge-moduleB">Low Risk</div>
+          </div>
+        </div>
+        <div class="module-details" id="details-moduleB">
+          <!-- Flags injected here -->
+        </div>
+      </div>
+
+      <!-- MODULE C: BOMBING RISK -->
+      <div class="module-card" id="card-moduleC">
+        <div class="module-header">
+          <div class="module-info">
+            <h3>Bombing Risk</h3>
+            <p>Possible negative campaign</p>
+          </div>
+          <div class="module-score-wrap">
+            <svg class="circular-chart" viewBox="0 0 36 36">
+              <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+              <path class="circle" id="circle-moduleC" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+              <text x="18" y="20.35" class="percentage" id="score-moduleC">0</text>
+            </svg>
+            <div class="risk-badge" id="badge-moduleC">Low Risk</div>
+          </div>
+        </div>
+        <div class="module-details" id="details-moduleC">
+          <!-- Flags injected here -->
+        </div>
+      </div>
+
+      <!-- DOMAIN CHECK -->
+      <div class="domain-card" id="domain-card">
+        <div class="domain-info">
+          <h4>Domain Registration</h4>
+          <p id="domain-age-text">Checking domain age...</p>
+        </div>
+      </div>
+
+      <!-- ACTIONS -->
+      <div class="actions-panel">
+        <button id="btn-highlight" class="btn-primary">
+          <span class="icon">👁️</span> Highlight Flagged Reviews
+        </button>
+        <button id="btn-rescan" class="btn-secondary">
+          <span class="icon">🔄</span> Re-Scan Page
+        </button>
+      </div>
+
+    </div>
+    
+    <!-- FOOTER -->
+    <div class="footer">
+      Review Scout v2.0 • Hybrid Architecture
+    </div>
+
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
