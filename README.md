@@ -78,8 +78,8 @@ Since this project is open-source, you can install it directly from the source c
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/yourusername/review-scout.git
-   cd review-scout
+   git clone https://github.com/NouraizVirk/Review-Scout-Fake-Review-Detector.git
+   cd Review-Scout-Fake-Review-Detector
    ```
 2. Open Google Chrome and navigate to `chrome://extensions/`.
 3. Toggle on **Developer mode** in the top right corner.
