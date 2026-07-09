@@ -42,6 +42,36 @@ Protects legitimate businesses by recognizing when a site is the *victim* of a m
 
 ---
 
+## 📊 How We Score
+
+Review Scout employs a deterministic algorithm. Each module calculates a score from **0 to 100**, where a higher score indicates higher risk.
+
+### Module A (Authenticity)
+Scores points if the reviews appear to be hardcoded HTML rather than pulled from a genuine database:
+* **+50 pts:** Placeholder text like "Lorem Ipsum" is found in the reviews.
+* **+25 pts:** Missing structured `schema.org/Review` JSON-LD data (on non-SSR sites).
+* **+20 pts:** Uses a custom, unrecognized review UI platform instead of a known widget (on non-SSR sites).
+* **+20 pts:** Suspicious use of static relative timestamps (e.g., "2 days ago") that never update.
+* **+15 pts:** No sorting, filtering, or pagination controls exist.
+* **+15 pts:** No clickable reviewer profiles or verified badges.
+
+*(Note: Review Scout automatically detects Server-Side Rendered (SSR) frameworks like Next.js and adjusts these penalties to prevent false positives!)*
+
+### Module B (Manipulation)
+Scores points for unnatural patterns that suggest click-farms or bought positive reviews:
+* **+30 pts:** Over 10% of the reviews are exact word-for-word copies of each other.
+* **+25 pts:** Velocity Spike: Over 50% of the reviews were posted on the exact same date (requires a minimum of 4 dated reviews).
+* **+15 pts:** Highly skewed rating distribution: Over 90% are 5-star with less than 5% negative reviews (requires a minimum of 5 total reviews).
+
+### Module C (Bombing)
+Scores points for coordinated negative attacks:
+* **+35 pts:** Negative Velocity Spike: Over 50% of the *negative* reviews were posted on the exact same date.
+* **+25 pts:** Coordinated Messaging: Over 30% of the *negative* reviews share exact-duplicate text templates.
+
+**Overall Verdict:** The highest score among the modules dictates the final verdict. However, if Module C is the highest threat (score ≥ 50), the extension recognizes the site as a **Victim** of an attack and shifts to a purple "Under Attack" warning rather than penalizing the site's overall trustworthiness.
+
+---
+
 ## 🚀 Installation (Developer Mode)
 
 Since this project is open-source, you can install it directly from the source code.
