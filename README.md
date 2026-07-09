@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="icons/icon128.png" alt="Review Scout Logo" width="128" height="128" />
+  <img src="icon.png" alt="Review Scout Logo" width="128" height="128" />
   
   # 🕵️ Review Scout
   
